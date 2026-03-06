@@ -57,8 +57,7 @@ public class Auction
     {
         Lot selectedLot = getLot(lotNumber);
         if(selectedLot != null) {
-            Bid bid = new Bid(bidder, value);
-            boolean successful = selectedLot.bidFor(bid);
+            boolean successful = selectedLot.bidFor(new Bid(bidder,value));
             if(successful) {
                 System.out.println("The bid for lot number " +
                                    lotNumber + " was successful.");
@@ -99,6 +98,20 @@ public class Auction
             System.out.println("Lot number: " + lotNumber +
                                " does not exist.");
             return null;
+        }
+    }
+    public void close()
+    {
+        for(Lot alot : listOflots){ 
+               Bid highest = aLot.getHighestBid();
+               if (highest == null){
+                System.out.println("No bid for this lot");
+                } else {
+                  System.out.println("The succesful bidder is"+ alots.getHighestBid().getBidder());
+                  System.out.println("The bid value is" + aLot.getHighestBid().getValue());
+    
+    
+            }
         }
     }
 }
