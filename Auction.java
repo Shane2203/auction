@@ -102,13 +102,13 @@ public class Auction
     }
     public void close()
     {
-        for(Lot alot : listOflots){ 
-               Bid highest = aLot.getHighestBid();
+        for(Lot lot : lots){ 
+               Bid highest = lot.getHighestBid();
                if (highest == null){
                 System.out.println("No bid for this lot");
                 } else {
-                  System.out.println("The succesful bidder is"+ alots.getHighestBid().getBidder());
-                  System.out.println("The bid value is" + aLot.getHighestBid().getValue());
+                  System.out.println("The succesful bidder is"+ lot.getHighestBid().getBidder());
+                  System.out.println("The bid value is" + lot.getHighestBid().getValue());
     
     
             }
