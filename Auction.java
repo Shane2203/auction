@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Iterator;
 
 /**
  * A simple model of an auction.
@@ -71,47 +72,45 @@ public class Auction
             }
         }
     }
-
-    /**
+       /**
      * Return the lot with the given number. Return null
      * if a lot with this number does not exist.
      * @param lotNumber The number of the lot to return.
      */
     public Lot getLot(int lotNumber)
     {
-        if((lotNumber >= 1) && (lotNumber < nextLotNumber)) {
-            // The number seems to be reasonable.
-            Lot selectedLot = lots.get(lotNumber - 1);
-            // Include a confidence check to be sure we have the
-            // right lot.
-            if(selectedLot.getNumber() != lotNumber) {
-                System.out.println("Internal error: Lot number " +
-                                   selectedLot.getNumber() +
-                                   " was returned instead of " +
-                                   lotNumber);
-                // Don't return an invalid lot.
-                selectedLot = null;
-            }
-            return selectedLot;
+        for (Lot lot: lots){
+            int currentNumber = lot.getNumber();
+            if (currentNumber == lotNumber){
+                return lot;
+            
         }
-        else {
-            System.out.println("Lot number: " + lotNumber +
-                               " does not exist.");
-            return null;
+        if (currentNumber > lotNumber){
+            break;
         }
     }
-    public void close()
-    {
-        for(Lot lot : lots){ 
-               Bid highest = lot.getHighestBid();
-               if (highest == null){
-                System.out.println("No bid for this lot");
-                } else {
-                  System.out.println("The succesful bidder is"+ lot.getHighestBid().getBidder());
-                  System.out.println("The bid value is" + lot.getHighestBid().getValue());
-    
-    
+    return null;
+    }
+
+    public ArrayList<Lot> getUnsold(){
+        ArrayList<Lot> unsoldLots = new ArrayList<>();
+        
+        for (Lot lot: lots){
+            if (lot.getHighestBid() == null){
+                unsoldLots.add(lot);
             }
+            }
+            return unsoldLots;
         }
+    public Lot removeLot(int number){
+            Iterator<Lot> it = lots.iterator();
+            while (it.hasNext()){
+                Lot lot = it.next();
+                if (lot.getNumber() == number){
+                    it.remove();
+                    return lot;
+                }
+            }
+            return null;
     }
 }
